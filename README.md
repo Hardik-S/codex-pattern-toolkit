@@ -25,5 +25,57 @@ one-off run memory.
 
 ## Repository Layout
 
-The initial bootstrap exists so subsequent reusable code and skill drafts can be
-committed and pushed incrementally.
+```text
+codex_pattern_toolkit/
+  cli.py          # stdlib CLI for listing and rendering patterns
+  models.py       # typed WorkflowPattern contract
+  patterns.py     # extracted workflow registry
+  renderers.py    # Markdown runbook and SKILL.md renderers
+skills/
+  */SKILL.md      # reviewable Codex skill drafts generated from the registry
+tests/
+  test_*.py       # unittest coverage for registry and CLI behavior
+docs/
+  pattern-extraction.md
+```
+
+## Usage
+
+List the extracted patterns:
+
+```powershell
+python -m codex_pattern_toolkit list
+```
+
+Render a runbook:
+
+```powershell
+python -m codex_pattern_toolkit runbook portfolio-worker
+```
+
+Render a Codex skill draft:
+
+```powershell
+python -m codex_pattern_toolkit skill quality-lag-fixer
+```
+
+Run verification:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Extracted Patterns
+
+- `legacy-modern-surface`: safe `modern/` rebuilds for older repos.
+- `portfolio-orchestrator`: researched queue refresh and stack selection.
+- `portfolio-worker`: one queued product shipped with tests, Vercel, and logs.
+- `quality-lag-fixer`: delayed hardening pass after four newer worker turns.
+
+## Promotion Path
+
+The files under `skills/` are draft skill folders. They are intentionally kept in
+this repo instead of being installed directly into `C:\Users\hshre\.codex\skills`
+so they can be reviewed first. To promote one later, copy or install that skill
+folder through the normal Codex skill workflow, then keep this repo as the source
+of truth for future edits.

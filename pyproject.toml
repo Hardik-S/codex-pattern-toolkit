@@ -1,0 +1,12 @@
+[project]
+name = "codex-pattern-toolkit"
+version = "0.1.0"
+description = "Reusable workflow patterns extracted from successful Codex automation runs."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+codex-pattern-toolkit = "codex_pattern_toolkit.cli:main"
+
+[tool.setuptools]
+packages = ["codex_pattern_toolkit"]
